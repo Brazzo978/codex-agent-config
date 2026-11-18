@@ -42,7 +42,7 @@ Approximate output-token totals are stored for context, not used to raise effort
 1. Honor an exact exposed profile and effort. An explicit model restricts optimization to its family. Stop if unavailable.
 2. Classify the workload as bounded, execution, judgment, or justified heavy specialized work. A small known-file edit may be bounded; repository exploration is execution.
 3. Take the chosen workload/difficulty baseline's current score as the capability floor. Optional minimum-index requirements may raise it, never lower it.
-4. Exclude unavailable, incompatible, under-floor, and gated profiles. Astra High/XHigh/Max and all supported Ultra profiles are explicit-only. Sol Max needs a demonstrated indivisible extreme need or an explicit request.
+4. Exclude unavailable, incompatible, under-floor, and gated profiles. Astra XHigh/Max and all supported Ultra profiles are explicit-only. Sol Max needs a demonstrated indivisible extreme need or an explicit request.
 5. Keep the highest eligible fit tier. Luna suits bounded work; Terra and Sol may have equal fit for execution or judgment. Astra has a distinct natural fit only for exceptionally difficult specialized workflows or advisory blockers.
 6. Compare nominal tariffs, then source-reported task costs within equal tariffs, then sufficient effort. A reported upper bound remains a bound in all output. Never divide intelligence by cost.
 7. Report an unmet requirement if no profile qualifies. Do not silently lower the floor or activate a specialized Astra fit without a reason.
@@ -69,6 +69,7 @@ The resolver [select_profile.py](../scripts/select_profile.py) performs no netwo
 | Demonstrated indivisible extreme need | 57 | `sol_max` |
 | Exceptionally difficult specialized workflow | 46 | `astra_low` |
 | Specialized workflow requiring depth beyond Low | 57 | `astra_medium` |
+| Specialized workflow requiring depth beyond Medium | 60 | `astra_high` |
 
 At floor 51, Terra Max wins on tariff when it fits; at floor 53, Terra no longer qualifies and Sol Medium is eligible. If Terra Max is unavailable, the floor-51 execution fallback is now Sol Medium rather than Sol XHigh. Explicit profile requests remain exact.
 
@@ -76,4 +77,4 @@ At floor 51, Terra Max wins on tariff when it fits; at floor 53, Terra no longer
 
 Read [advisor-mode.md](advisor-mode.md) only when focused attempts fail to resolve a concrete blocker or the user directly requests a second opinion. Ordinary uncertainty, a GUI mention and initial planning do not trigger advice. Automatic advisor mode requires the observed stall and one precise question, and returns a brief read-only, non-delegating contract.
 
-General advice uses Sol Low/Medium, with more effort only when needed. Exceptionally difficult specialized advice may use Astra Low/Medium. Its family can differ from the executor's; the primary retains execution, judgment and verification.
+General advice uses Sol Low/Medium, with more effort only when needed. Exceptionally difficult specialized advice may use Astra Low/Medium/High. Its family can differ from the executor's; the primary retains execution, judgment and verification.

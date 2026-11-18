@@ -74,14 +74,14 @@ class RouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.choose(requested_model="gpt-5.6-terra")
 
-    def test_heavy_specialized_workflows_use_astra_low_then_medium(self):
+    def test_heavy_specialized_workflows_use_minimum_sufficient_astra(self):
         self.assertEqual(self.choose(workload="heavy"), "astra_low")
         self.assertEqual(self.choose(workload="heavy", difficulty="deep"), "astra_medium")
         self.assertEqual(self.choose(workload="heavy", minimum_index=48), "astra_medium")
         self.assertEqual(self.choose(workload="heavy", minimum_index=52), "astra_medium")
-        # Naming Astra alone does not unlock High/XHigh/Max.
+        # Naming Astra alone does not unlock XHigh/Max.
         with self.assertRaises(ValueError):
-            self.choose(requested_model="gpt-6.2-astra", minimum_index=58)
+            self.choose(requested_model="gpt-6.2-astra", minimum_index=61)
         self.assertEqual(self.choose(explicit="astra_high"), "astra_high")
 
     def test_execution_does_not_request_an_advisor(self):
@@ -222,10 +222,37 @@ class RouteTests(unittest.TestCase):
                 self.choose(requested_model=model)
 
     def test_heavy_fit_uses_sol_fallback_only_with_required_capability(self):
-        available = set(DATA["profiles"]) - {"astra_medium"}
+        available = set(DATA["profiles"]) - {"astra_medium", "astra_high"}
         self.assertEqual(self.choose(workload="heavy", minimum_index=55, available=available), "sol_high")
         with self.assertRaises(ValueError):
-            self.choose(workload="heavy", minimum_index=58)
+            self.choose(workload="heavy", minimum_index=61)
+
+    def test_astra_high_is_implicit_only_when_its_capability_and_fit_are_needed(self):
+        self.assertEqual(self.choose(workload="heavy", difficulty="high"), "astra_high")
+        self.assertEqual(self.choose(workload="heavy", minimum_index=58), "astra_high")
+        self.assertEqual(self.choose(workload="heavy", minimum_index=57), "astra_medium")
+        self.assertEqual(self.choose(workload="heavy"), "astra_low")
+        self.assertEqual(self.choose(requested_model="gpt-6.2-astra", minimum_index=60), "astra_high")
+        with self.assertRaises(ValueError):
+            self.choose(workload="execution", minimum_index=60)
+
+    def test_astra_high_advice_preserves_the_real_stall_gate_and_short_contract(self):
+        kwargs = dict(mode="advisor", advisor_fit="heavy", difficulty="high",
+                      consult_reason="Which constraint is defeating the attempted GUI approaches?")
+        with self.assertRaises(ValueError):
+            self.choose(**kwargs)
+        selected = router.resolve(DATA, **kwargs,
+                                  stalled_on="Both focused layout fixes still break keyboard navigation.")
+        self.assertEqual(selected["selected_profile"], "astra_high")
+        self.assertFalse(selected["advisor_contract"]["may_edit_files"])
+        self.assertFalse(selected["advisor_contract"]["may_spawn_agents"])
+
+    def test_astra_xhigh_max_and_ultra_stay_explicit_only(self):
+        with self.assertRaises(ValueError):
+            self.choose(workload="heavy", minimum_index=61)
+        for effort in ["xhigh", "max", "ultra"]:
+            self.assertTrue(DATA["profiles"]["astra_" + effort]["explicit_only"])
+            self.assertEqual(self.choose(explicit="astra_" + effort), "astra_" + effort)
 
     def test_payload_matches_numeric_catalog(self):
         agents = SKILL.parents[1] / "agents"

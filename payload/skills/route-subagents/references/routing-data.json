@@ -266,7 +266,7 @@
       "effort": "high",
       "intelligence_index": 60,
       "benchmark_cost_usd": 2.07,
-      "explicit_only": true,
+      "explicit_only": false,
       "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 18000,
       "benchmark_total_cost_usd": 2007,
@@ -334,7 +334,8 @@
     "heavy": {
       "entry": "astra_low",
       "deep": "astra_medium",
-      "default": "astra_low"
+      "default": "astra_low",
+      "high": "astra_high"
     },
     "advisor": {
       "narrow": "sol_low",
@@ -346,7 +347,8 @@
     "advisor_heavy": {
       "entry": "astra_low",
       "deep": "astra_medium",
-      "default": "astra_low"
+      "default": "astra_low",
+      "high": "astra_high"
     }
   },
   "fit": {
@@ -408,7 +410,7 @@
     "optional": true,
     "require_concrete_consultation_reason": true,
     "ordinary_executor_automatically_consults": false,
-    "astra_implicit_ceiling": "medium",
+    "astra_implicit_ceiling": "high",
     "contract": {
       "role": "Independent advisor for one scoped decision; the primary owns execution and verification.",
       "default_max_words": 250,

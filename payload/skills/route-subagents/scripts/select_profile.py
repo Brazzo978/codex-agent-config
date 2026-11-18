@@ -80,7 +80,7 @@ def resolve(
             continue
         if requested_model is not None and p["model"] != requested_model:
             continue
-        # Naming Astra's model permits its Low/Medium lane. Higher efforts
+        # Naming Astra's model permits its Low/Medium/High lane. Higher efforts
         # remain explicit-profile-only, just like Ultra in every family.
         if p["explicit_only"]:
             continue

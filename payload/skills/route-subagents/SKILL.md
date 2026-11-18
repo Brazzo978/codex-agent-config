@@ -1,6 +1,6 @@
 ---
 name: route-subagents
-description: Choose Luna 6, Terra 6.1, or Sol 6.2 by task fit and cost. Astra 6.2 Low/Medium cover exceptional workflows or stalled-task advice; higher Astra and Ultra require explicit requests.
+description: Choose Luna 6, Terra 6.1, or Sol 6.2 by task fit and cost. Astra 6.2 Low/Medium/High cover exceptional workflows or stalled-task advice; Astra XHigh/Max and Ultra require explicit requests.
 ---
 
 # Route Subagents
@@ -14,7 +14,7 @@ Read [references/model-catalog.md](references/model-catalog.md) for the fit and 
 - **Bounded:** clear transformations, summaries, known-file edits and deterministic checks -> Luna. Use Low mechanically, Medium for simple work, High for familiar checks, XHigh for hard bounded work, Max for demanding bounded work.
 - **Execution:** repository exploration, implementation, tests, review or debugging -> Terra. Low for narrow work, Medium for routine execution, High normally, XHigh for subtle work, Max for complex work.
 - **Judgment:** use the minimum sufficient capability for unresolved alternatives, competing explanations or consequential synthesis. Moderate judgment can use Terra High; ordinary consequential judgment starts at Sol Medium, then High/XHigh when needed. Sol Max requires demonstrated indivisible extreme need.
-- **Heavy specialized work:** exceptionally difficult cross-system or cross-disciplinary work where Astra's fit matters -> Astra Low; Medium only when Low lacks the required depth.
+- **Heavy specialized work:** exceptionally difficult cross-system or cross-disciplinary work where Astra's fit matters -> Astra Low; Medium when Low lacks depth, High only when Medium is insufficient.
 
 The baseline profile establishes the capability floor. Filter availability, fit and gates first, then compare nominal tariffs Luna:Terra:Sol:Astra = 0.1:1:2:8. Compare reported benchmark task costs only within equal tariffs. Terra Max scores 51; Sol Medium scores 53, so a requirement of 53 needs Sol rather than Terra. Length and repetitive volume change batching, not family or effort.
 
@@ -28,7 +28,7 @@ python <skill-dir>/scripts/select_profile.py --workload execution --difficulty n
 
 `--available` supplies exposed profile names. `--minimum-index` only raises the baseline floor. `--model` restricts a model; `--explicit` honors an exact profile. `--allow-sol-max` requires demonstrated indivisible extreme need.
 
-Astra High/XHigh/Max and supported Ultra profiles require explicit requests. Luna Ultra is unsupported in the observed local model catalog and is not installed; stop if requested. Ultra has no inferred benchmark score or cost and does not by itself authorize more agents.
+Astra XHigh/Max and supported Ultra profiles require explicit requests. Luna Ultra is unsupported in the observed local model catalog and is not installed; stop if requested. Ultra has no inferred benchmark score or cost and does not by itself authorize more agents.
 
 For native spawns use `task_name=<scope>_<model_code>_<effort_code>`: models `l/t/s/a`, efforts `l/m/h/xh/mx/u`. Keep bounded ownership and final verification/synthesis with the primary.
 
@@ -36,11 +36,11 @@ For native spawns use `task_name=<scope>_<model_code>_<effort_code>`: models `l/
 
 The executor normally works independently. It may consult Sol or Astra only when focused attempts are failing to resolve a concrete bug, unexplained behavior or difficult GUI/design blocker, or when the user directly requests advice.
 
-Do not consult at each thought, ordinary uncertainty, initial plan, GUI mention or phase. Read [references/advisor-mode.md](references/advisor-mode.md) when warranted. Sol Medium is usual; Low can suffice for a narrow modest blocker. Astra Low/Medium are available for exceptionally difficult specialized blockers.
+Do not consult at each thought, ordinary uncertainty, initial plan, GUI mention or phase. Read [references/advisor-mode.md](references/advisor-mode.md) when warranted. Sol Medium is usual; Low can suffice for a narrow modest blocker. Astra Low/Medium/High are available for exceptionally difficult specialized blockers.
 
 Send what failed, what was tried, relevant evidence/constraints and one precise question. Ask for a short opinion; the advisor does not implement, edit files or delegate. The primary retains execution, the decision and verification.
 
-Use `--mode advisor --stalled-on "attempts and observed failure" --consult-reason "one question"`. `--advisor-fit heavy` enables Astra's specialized lane; Medium needs depth beyond Low. Only a direct user request permits `--advisor-requested` without a prior stall. Start with one consultation; follow up only for material new facts or unresolved contradictions.
+Use `--mode advisor --stalled-on "attempts and observed failure" --consult-reason "one question"`. `--advisor-fit heavy` enables Astra's specialized lane; Medium needs depth beyond Low; High needs depth beyond Medium. Only a direct user request permits `--advisor-requested` without a prior stall. Start with one consultation; follow up only for material new facts or unresolved contradictions.
 
 ## Local OpenCode worker
 
