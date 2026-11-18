@@ -1,6 +1,6 @@
 name = "sol_low"
-description = "Sol low: indice v5.0 35; usa i costi forniti con benchmark e data separati."
-model = "gpt-6.1-sol"
+description = "Sol 6.2 low: indice 41; Terra High 42 è preferito se soddisfa lo stesso compito."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "low"
 
 developer_instructions = """

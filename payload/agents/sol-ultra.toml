@@ -1,6 +1,6 @@
 name = "sol_ultra"
 description = "Sol ultra: solo su richiesta esplicita; nessun punteggio o costo benchmark separato."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "ultra"
 
 developer_instructions = """

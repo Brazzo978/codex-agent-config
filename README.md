@@ -2,7 +2,7 @@
 
 Private, portable configuration for the Codex desktop app and CLI. It installs:
 
-- 24 custom-agent profiles: GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, and GPT-6 Astra across six effort levels;
+- 23 custom-agent profiles: GPT-6 Luna (Low-Max), GPT-6.1 Terra, GPT-6.2 Sol, and GPT-6.2 Astra (Low-Ultra);
 - the `route-subagents` personal skill with task-fit, cost-performance, quota, escalation, and fallback rules;
 - an optional OpenCode/Qwen worker that can run either through local OpenCode + Ollama or through persistent remote LlamaCode/OpenCode sessions over SSH;
 - a managed routing block in the user's global `AGENTS.md`.
@@ -103,15 +103,15 @@ Restart the Codex desktop app and start a new task after installation or update.
 
 If an explicitly requested model or effort is unavailable to the current account or runtime, the router stops instead of silently selecting another profile.
 
-The router uses the user's Artificial Analysis Intelligence Index v5.0 chart dated 28 October 2026. Scores for Luna Low/Medium/High/XHigh/Max are 10/18/21/23/28; Terra 29/38/42/45/51; Sol 35/46/50/52/55; Astra 43/51/55/55/57. Workload baselines preserve a floor in this benchmark; raw scores from v4.3.2 are superseded.
+The router uses the user's Artificial Analysis Intelligence Index v5.0.1 charts dated 18 November 2026. Scores, task costs, approximate output tokens, and total benchmark costs share this snapshot. Luna and Terra remain at versions 6 and 6.1; all Sol and Astra profiles now use the verified model IDs gpt-6.2-sol and gpt-6.2-astra.
 
-Luna is inexpensive, not free. After task fit and the v5.0 capability floor, the router follows the user's nominal same-usage tariff preference Luna:Terra:Sol = 0.1:1:2. If Terra and Sol both satisfy the task with equal fit, Terra wins at half the tariff. The supplied 27 October task costs belong to the old v4.3.2 benchmark and remain separately dated secondary proxies within equal tariffs; they never reverse this cross-family priority or claim to measure v5.0 costs or Codex quota.
+The user's policy remains task fit and capability first, then nominal same-usage tariffs Luna:Terra:Sol:Astra = 0.1:1:2:8. Terra wins over Sol when both satisfy the task with equal suitability. Luna is inexpensive, not free: its Low task cost is reported only as less than $0.01 and is retained as an upper bound. Benchmark task costs rank equal tariffs; the resolver does not present rounded benchmark values as Codex quota charges.
 
-Terra Max is now 51 and Sol Medium is 46. At a floor of 51 the router selects Terra Max, while a floor of 52 requires Sol XHigh. For a floor of 46 or 50, Terra Max also wins if Terra and Sol are equally suitable. Luna Max remains eligible at bounded floor 28 with its low nonzero tariff. Astra Low/Medium retain a distinct fit for exceptionally difficult specialized work; higher Astra and all Ultra require explicit requests, and Sol Max requires a demonstrated indivisible extreme need.
+Terra Max scores 51. Sol 6.2 Medium/High/XHigh/Max score 53/55/56/57, so a floor of 53 now selects Sol Medium. Astra 6.2 starts at Low (46) for justified specialized workflows and uses Medium (57) only when Low lacks depth. Higher Astra and supported Ultra profiles require explicit requests. The observed local model catalog does not support Luna Ultra; the installer backs up and removes that obsolete profile rather than leaving a broken option. Sol Max still requires a demonstrated indivisible extreme need.
 
 Advisor mode is optional and independent of the executor's model. Use it when focused attempts are failing to resolve a concrete bug, unexplained behavior, or difficult GUI/design blocker, or when the user directly requests a second opinion. It is not a routine response to every uncertainty or planning step. Sol is the usual advisor; Astra Low/Medium are available when the question justifies their specialized fit. The advisor provides a short opinion without implementing, editing files, or spawning more agents; the primary owns the decision.
 
-The installer replaces older Luna/Sol/Terra profiles under the same managed filenames with backups, removes the obsolete managed Spark file, and preserves unrelated agents and AGENTS.md content outside the managed block.
+The installer replaces older Luna/Sol/Terra profiles under the same managed filenames with backups, removes the obsolete managed Spark and unsupported Luna Ultra files, and preserves unrelated agents and AGENTS.md content outside the managed block.
 
 Check routing decisions without making model calls:
 

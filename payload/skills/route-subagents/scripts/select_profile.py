@@ -20,6 +20,17 @@ def task_cost_basis(data):
     return "unavailable"
 
 
+def reported_task_cost(profile):
+    """Use a displayed upper bound conservatively without inventing an exact cost."""
+    cost = profile.get("benchmark_cost_usd")
+    if cost is not None:
+        return cost, "reported_value"
+    upper_bound = profile.get("benchmark_cost_upper_bound_usd")
+    if upper_bound is not None:
+        return upper_bound, "upper_bound"
+    return None, "unavailable"
+
+
 def resolve(
     data, workload="execution", difficulty="default", minimum_index=None,
     explicit=None, requested_model=None, available=None, allow_sol_max=False,
@@ -95,7 +106,7 @@ def resolve(
         name, p, _ = item
         weight = weights[p["family"]]
         tariff = weight if weight is not None else float("inf")
-        cost = p["benchmark_cost_usd"] if basis != "unavailable" else None
+        cost = reported_task_cost(p)[0] if basis != "unavailable" else None
         # The user's tariff preference is decisive across equally suitable
         # qualifying families. Task-cost proxies only rank equal tariffs.
         task_cost = cost if cost is not None else float("inf")
@@ -118,14 +129,19 @@ def result(name, profile, data, baseline, floor, reason, mode, consult_reason, s
         "intelligence_benchmark": data["benchmark"],
         "intelligence_date": data["intelligence_snapshot"]["date"],
         "benchmark_cost_usd": profile["benchmark_cost_usd"],
+        "benchmark_cost_upper_bound_usd": profile.get("benchmark_cost_upper_bound_usd"),
+        "benchmark_cost_upper_bound_exclusive": profile.get("benchmark_cost_upper_bound_exclusive", False),
+        "benchmark_cost_precision": reported_task_cost(profile)[1],
+        "benchmark_output_tokens_per_task_approx": profile.get("benchmark_output_tokens_per_task_approx"),
+        "benchmark_total_cost_usd": profile.get("benchmark_total_cost_usd"),
         "task_cost_snapshot": data.get("task_cost_snapshot"),
         "task_cost_basis": task_cost_basis(data),
         "task_cost_role": "secondary_within_equal_tariff" if baseline is not None else "reference_only",
-        "selection_cost_priority": "nominal same-usage tariff before benchmark task-cost proxies",
-        "task_cost_used_for_selection": baseline is not None and task_cost_basis(data) != "unavailable" and profile["benchmark_cost_usd"] is not None,
+        "selection_cost_priority": "nominal same-usage tariff before benchmark task costs",
+        "task_cost_used_for_selection": baseline is not None and task_cost_basis(data) != "unavailable" and reported_task_cost(profile)[0] is not None,
         "same_usage_relative_tariff": data["account_pricing"]["same_usage_relative_tariff"][profile["family"]],
         "selection_reason": reason,
-        "cost_caveat": "Task-cost USD keeps its own benchmark/date. Historical values are routing proxies, not measured v5.0 costs or Codex quota forecasts.",
+        "cost_caveat": "Task-cost USD keeps its benchmark/date and source rounding or upper bound. It is not a prediction of user task charges or Codex quota.",
     }
     if mode == "advisor":
         selected["consult_reason"] = consult_reason.strip()

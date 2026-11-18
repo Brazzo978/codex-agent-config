@@ -31,7 +31,7 @@ class RouteTests(unittest.TestCase):
             with self.subTest(difficulty=difficulty):
                 self.assertEqual(self.choose(workload="execution", difficulty=difficulty), name)
         self.assertEqual(self.choose(workload="execution", minimum_index=42), "terra_high")
-        self.assertEqual(self.choose(workload="judgment", difficulty="difficult"), "terra_max")
+        self.assertEqual(self.choose(workload="judgment", difficulty="difficult"), "sol_high")
         self.assertEqual(self.choose(workload="judgment", difficulty="exceptional"), "sol_xhigh")
 
     def test_cost_preference_does_not_lower_floor_or_override_scope(self):
@@ -46,13 +46,13 @@ class RouteTests(unittest.TestCase):
         available = {name for name in DATA["profiles"] if not name.startswith("sol_")}
         self.assertEqual(self.choose(workload="execution", difficulty="complex", available=available), "terra_max")
 
-    def test_complex_execution_never_drops_to_underfloor_sol_medium(self):
+    def test_execution_falls_back_to_new_sol_medium_when_terra_is_unavailable(self):
         available = set(DATA["profiles"]) - {"terra_max"}
-        self.assertEqual(self.choose(workload="execution", difficulty="complex", available=available), "sol_xhigh")
+        self.assertEqual(self.choose(workload="execution", difficulty="complex", available=available), "sol_medium")
 
     def test_no_silent_underfloor_or_astra_fallback(self):
         with self.assertRaises(ValueError):
-            self.choose(workload="execution", minimum_index=53)
+            self.choose(workload="execution", minimum_index=58)
         with self.assertRaises(ValueError):
             self.choose(available={"luna_max", "astra_low", "astra_medium"})
 
@@ -60,7 +60,7 @@ class RouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.choose(workload="judgment", difficulty="extreme")
         self.assertEqual(self.choose(workload="judgment", difficulty="extreme", allow_sol_max=True), "sol_max")
-        for family in ["luna", "terra", "sol", "astra"]:
+        for family in ["terra", "sol", "astra"]:
             self.assertEqual(self.choose(explicit=family + "_ultra"), family + "_ultra")
 
     def test_explicit_requests_remain_exact(self):
@@ -70,7 +70,7 @@ class RouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.choose(explicit="terra_max", available={"sol_medium"})
         self.assertEqual(self.choose(workload="execution", difficulty="complex", requested_model="gpt-6.1-terra"), "terra_max")
-        self.assertEqual(self.choose(requested_model="gpt-6-astra"), "astra_low")
+        self.assertEqual(self.choose(requested_model="gpt-6.2-astra"), "astra_low")
         with self.assertRaises(ValueError):
             self.choose(requested_model="gpt-5.6-terra")
 
@@ -78,10 +78,10 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(self.choose(workload="heavy"), "astra_low")
         self.assertEqual(self.choose(workload="heavy", difficulty="deep"), "astra_medium")
         self.assertEqual(self.choose(workload="heavy", minimum_index=48), "astra_medium")
-        self.assertEqual(self.choose(workload="heavy", minimum_index=52), "sol_xhigh")
+        self.assertEqual(self.choose(workload="heavy", minimum_index=52), "astra_medium")
         # Naming Astra alone does not unlock High/XHigh/Max.
         with self.assertRaises(ValueError):
-            self.choose(requested_model="gpt-6-astra", minimum_index=52)
+            self.choose(requested_model="gpt-6.2-astra", minimum_index=58)
         self.assertEqual(self.choose(explicit="astra_high"), "astra_high")
 
     def test_execution_does_not_request_an_advisor(self):
@@ -116,16 +116,16 @@ class RouteTests(unittest.TestCase):
                       stalled_on="Both concrete GUI approaches failed keyboard navigation and layout constraints.")
         self.assertEqual(self.choose(**kwargs), "astra_low")
         self.assertEqual(self.choose(**kwargs, difficulty="deep"), "astra_medium")
-        self.assertEqual(self.choose(**kwargs, minimum_index=52), "sol_xhigh")
+        self.assertEqual(self.choose(**kwargs, minimum_index=52), "astra_medium")
 
     def test_direct_user_advice_request_can_precede_a_stall(self):
         self.assertEqual(self.choose(mode="advisor", advisor_requested=True,
                                      consult_reason="The user explicitly requested a second opinion"), "sol_medium")
 
 
-    def test_v5_score_transcription_and_luna_nonzero_cost(self):
+    def test_v501_score_transcription_and_luna_nonzero_cost_bound(self):
         expected = {"luna": [10, 18, 21, 23, 28], "terra": [29, 38, 42, 45, 51],
-                    "sol": [35, 46, 50, 52, 55], "astra": [43, 51, 55, 55, 57]}
+                    "sol": [41, 53, 55, 56, 57], "astra": [46, 57, 60, 62, 62]}
         for family, scores in expected.items():
             actual = [DATA["profiles"][family + "_" + effort]["intelligence_index"]
                       for effort in ["low", "medium", "high", "xhigh", "max"]]
@@ -133,22 +133,24 @@ class RouteTests(unittest.TestCase):
         self.assertFalse(DATA["cost_policy"]["luna_is_free"])
         self.assertGreater(DATA["account_pricing"]["same_usage_relative_tariff"]["luna"], 0)
         for effort in ["low", "medium", "high", "xhigh", "max"]:
-            self.assertGreater(DATA["profiles"]["luna_" + effort]["benchmark_cost_usd"], 0)
+            value, precision = router.reported_task_cost(DATA["profiles"]["luna_" + effort])
+            self.assertGreater(value, 0)
 
-    def test_v5_floor_and_historical_task_cost_provenance_stay_separate(self):
+    def test_current_intelligence_and_costs_share_the_november_snapshot(self):
         selected = router.resolve(DATA, workload="execution", difficulty="complex")
         self.assertEqual(selected["minimum_index"], 51)
         self.assertEqual(selected["selected_profile"], "terra_max")
         self.assertEqual(selected["intelligence_index"], 51)
-        self.assertEqual(selected["intelligence_benchmark"], "Artificial Analysis Intelligence Index v5.0")
-        self.assertEqual(selected["intelligence_date"], "2026-10-28")
-        self.assertEqual(selected["task_cost_basis"], "historical_proxy")
-        self.assertEqual(selected["task_cost_snapshot"]["date"], "2026-10-27")
-        self.assertEqual(selected["task_cost_snapshot"]["benchmark"], "Artificial Analysis Intelligence Index v4.3.2")
+        self.assertEqual(selected["intelligence_benchmark"], "Artificial Analysis Intelligence Index v5.0.1")
+        self.assertEqual(selected["intelligence_date"], "2026-11-18")
+        self.assertEqual(selected["task_cost_basis"], "current_benchmark")
+        self.assertEqual(selected["task_cost_snapshot"]["date"], "2026-11-18")
+        self.assertEqual(selected["task_cost_snapshot"]["benchmark"], "Artificial Analysis Intelligence Index v5.0.1")
 
     def test_disabling_historical_proxy_uses_tariff_and_sufficient_effort(self):
         data = deepcopy(DATA)
         data["cost_policy"]["allow_historical_task_cost_proxy"] = False
+        data["task_cost_snapshot"].update(benchmark="Artificial Analysis Intelligence Index v5.0", date="2026-10-28", status="historical")
         selected = router.resolve(data, workload="execution", difficulty="complex")
         self.assertEqual(selected["selected_profile"], "terra_max")
         self.assertEqual(selected["task_cost_basis"], "unavailable")
@@ -158,7 +160,7 @@ class RouteTests(unittest.TestCase):
     def test_matching_current_costs_can_rank_efforts_within_same_tariff(self):
         data = deepcopy(DATA)
         data["cost_policy"]["allow_historical_task_cost_proxy"] = False
-        data["task_cost_snapshot"].update(benchmark=data["benchmark"], date="2026-10-28", status="current")
+        data["task_cost_snapshot"].update(benchmark=data["benchmark"], date="2026-11-18", status="current")
         data["profiles"]["terra_high"]["benchmark_cost_usd"] = 0.25
         data["profiles"]["terra_xhigh"]["benchmark_cost_usd"] = 0.12
         selected = router.resolve(data, workload="execution", difficulty="normal")
@@ -178,6 +180,53 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(selected["selected_profile"], "terra_max")
         self.assertEqual(selected["same_usage_relative_tariff"], 1)
 
+    def test_luna_low_bound_is_preserved_in_selection_and_output(self):
+        p = DATA["profiles"]["luna_low"]
+        self.assertIsNone(p["benchmark_cost_usd"])
+        self.assertEqual(p["benchmark_cost_upper_bound_usd"], 0.01)
+        self.assertTrue(p["benchmark_cost_upper_bound_exclusive"])
+        selected = router.resolve(DATA, workload="bounded", difficulty="mechanical")
+        self.assertEqual(selected["selected_profile"], "luna_low")
+        self.assertIsNone(selected["benchmark_cost_usd"])
+        self.assertEqual(selected["benchmark_cost_precision"], "upper_bound")
+        self.assertEqual(selected["benchmark_cost_upper_bound_usd"], 0.01)
+        self.assertTrue(selected["task_cost_used_for_selection"])
+
+    def test_current_prices_and_rounded_metrics_are_transcribed(self):
+        expected_costs = {"luna": [None, .04, .07, .10, .15],
+                          "terra": [.07, .17, .26, .40, .96],
+                          "sol": [.18, .41, .56, .65, 1.01],
+                          "astra": [.66, 1.62, 2.07, 2.52, 4.00]}
+        for family, values in expected_costs.items():
+            actual = [DATA["profiles"][family + "_" + e]["benchmark_cost_usd"]
+                      for e in ["low", "medium", "high", "xhigh", "max"]]
+            self.assertEqual(actual, values)
+        self.assertEqual(DATA["profiles"]["luna_max"]["benchmark_output_tokens_per_task_approx"], 75000)
+        self.assertEqual(DATA["profiles"]["terra_max"]["benchmark_output_tokens_per_task_approx"], 60000)
+        self.assertEqual(DATA["profiles"]["sol_medium"]["benchmark_output_tokens_per_task_approx"], 14000)
+        self.assertEqual(DATA["account_pricing"]["same_usage_relative_tariff"]["astra"], 8)
+
+    def test_new_sol_capability_starts_where_terra_cannot_meet_floor(self):
+        self.assertEqual(self.choose(workload="execution", minimum_index=51), "terra_max")
+        self.assertEqual(self.choose(workload="execution", minimum_index=53), "sol_medium")
+        self.assertEqual(self.choose(workload="execution", minimum_index=55), "sol_high")
+        self.assertEqual(self.choose(workload="execution", minimum_index=56), "sol_xhigh")
+        self.assertEqual(self.choose(workload="judgment", difficulty="normal"), "sol_medium")
+
+    def test_unsupported_luna_ultra_and_old_model_ids_stop(self):
+        self.assertNotIn("luna_ultra", DATA["profiles"])
+        with self.assertRaises(ValueError):
+            self.choose(explicit="luna_ultra")
+        for model in ["gpt-6.1-sol", "gpt-6-astra"]:
+            with self.assertRaises(ValueError):
+                self.choose(requested_model=model)
+
+    def test_heavy_fit_uses_sol_fallback_only_with_required_capability(self):
+        available = set(DATA["profiles"]) - {"astra_medium"}
+        self.assertEqual(self.choose(workload="heavy", minimum_index=55, available=available), "sol_high")
+        with self.assertRaises(ValueError):
+            self.choose(workload="heavy", minimum_index=58)
+
     def test_payload_matches_numeric_catalog(self):
         agents = SKILL.parents[1] / "agents"
         files = list(agents.glob("*.toml"))
@@ -191,6 +240,7 @@ class RouteTests(unittest.TestCase):
             expected = DATA["profiles"][name]
             self.assertEqual(parsed["model"], expected["model"])
             self.assertEqual(parsed["model_reasoning_effort"], expected["effort"])
+            self.assertIn(parsed["model_reasoning_effort"], DATA["availability_snapshot"]["supported_efforts"][parsed["model"]])
             self.assertTrue(parsed["description"])
             self.assertTrue(parsed["developer_instructions"])
         self.assertEqual(seen, set(DATA["profiles"]))

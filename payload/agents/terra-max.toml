@@ -1,5 +1,5 @@
 name = "terra_max"
-description = "Terra max: indice v5.0 51; preferiscilo a Sol quando entrambi soddisfano il compito, per la tariffa dimezzata."
+description = "Terra max: indice 51; preferiscilo a Sol se soddisfa il compito. Per una soglia 53 serve Sol 6.2 Medium."
 model = "gpt-6.1-terra"
 model_reasoning_effort = "max"
 

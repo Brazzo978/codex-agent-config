@@ -1,6 +1,6 @@
 name = "sol_medium"
-description = "Sol medium: indice v5.0 46 per giudizio e advisor; Terra Max 51 non è equivalente."
-model = "gpt-6.1-sol"
+description = "Sol 6.2 medium: indice 53; giudizio e advisor, oltre Terra Max 51."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 
 developer_instructions = """

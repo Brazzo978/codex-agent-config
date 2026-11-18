@@ -1,72 +1,79 @@
-# Route catalog — 28 October 2026
+# Route catalog — 18 November 2026
 
-The authoritative data is [routing-data.json](routing-data.json). Intelligence now uses the user's **Artificial Analysis Intelligence Index v5.0** chart dated **2026-10-28**, with nine evaluations. The old v4.3.2 scores are superseded, not interchangeable with v5.0 values.
+The authoritative numeric source is [routing-data.json](routing-data.json). Scores, task costs, total benchmark costs and approximate output tokens come from the user's charts dated **2026-11-18**, **Artificial Analysis Intelligence Index v5.0.1** (nine evaluations). Task costs now match the intelligence snapshot; the old historical cost proxy is disabled.
 
 ## Current intelligence
 
-| Effort | GPT-6 Luna | GPT-6.1 Terra | GPT-6.1 Sol | GPT-6 Astra |
+| Effort | GPT-6 Luna | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra |
 |---|---:|---:|---:|---:|
-| Low | 10 | 29 | 35 | 43 |
-| Medium | 18 | 38 | 46 | 51 |
-| High | 21 | 42 | 50 | 55 |
-| XHigh | 23 | 45 | 52 | 55 |
-| Max | 28 | 51 | 55 | 57 |
+| Low | 10 | 29 | 41 | 46 |
+| Medium | 18 | 38 | 53 | 57 |
+| High | 21 | 42 | 55 | 60 |
+| XHigh | 23 | 45 | 56 | 62 |
+| Max | 28 | 51 | 57 | 62 |
 
-Non-reasoning variants remain outside this bundle. Ultra has no measured score or cost in the supplied charts. Astra Low/Medium are available for justified specialized workflows or advice after a real stall; higher Astra efforts are explicit-only.
+Non-reasoning variants remain outside the bundle. The local Codex model catalog supports Low through Max for Luna and Low through Ultra for the other three models. Luna Ultra is not installed; an explicit request for it must stop as unavailable. Ultra has no score or task cost in the supplied benchmark.
 
-## Costs and provenance
+## Current task costs and prices
 
-Luna is inexpensive, **not free**. The user's cost rule is tariff-first after task fit and required capability: when Terra and Sol both qualify, prefer Terra because its nominal same-usage tariff is half Sol's. Retain Luna's supplied nonzero costs.
+| Effort | Luna USD/task | Terra USD/task | Sol USD/task | Astra USD/task |
+|---|---:|---:|---:|---:|
+| Low | **<0.01** | 0.07 | 0.18 | 0.66 |
+| Medium | 0.04 | 0.17 | 0.41 | 1.62 |
+| High | 0.07 | 0.26 | 0.56 | 2.07 |
+| XHigh | 0.10 | 0.40 | 0.65 | 2.52 |
+| Max | 0.15 | 0.96 | 1.01 | 4.00 |
 
-The supplied cost-per-task data is from **2026-10-27, benchmark v4.3.2**. Retain it as a dated historical routing proxy while v5.0 task costs are unavailable:
+Luna is inexpensive, not free. Its Low cost is only an upper bound; do not convert it to zero or invent an exact value. The resolver exposes the bound separately and uses it conservatively when ranking equal tariffs. All task metrics keep source rounding and provenance.
 
-| Effort | Luna historical USD/task | Terra historical USD/task | Sol historical USD/task |
-|---|---:|---:|---:|
-| Low | 0.0045 | 0.05 | 0.13 |
-| Medium | 0.02 | 0.10 | 0.21 |
-| High | 0.03 | 0.13 | 0.32 |
-| XHigh | 0.04 | 0.19 | 0.39 |
-| Max | 0.07 | 0.40 | 0.72 |
+| Model | Input USD / million | Output USD / million | Cache discount | Relative nominal tariff |
+|---|---:|---:|---:|---:|
+| Luna | 0.10 | 0.50 | 90% | 0.1 |
+| Terra | 1.00 | 5.00 | 95% | 1 |
+| Sol | 2.00 | 10.00 | 95% | 2 |
+| Astra | 8.00 | 40.00 | 95% | 8 |
 
-These are not measured costs for the v5.0 evaluation mix or a Codex quota forecast. The JSON and resolver output carry separate intelligence and task-cost benchmarks/dates. Historical task costs may rank efforts only within equal nominal tariffs when `cost_policy.allow_historical_task_cost_proxy` is enabled. They cannot reverse Terra's priority over an equally suitable qualifying Sol. If disabled, use the nominal tariff and lowest sufficient effort.
+The user's cross-family policy is decisive: **after equal task fit and sufficient capability, prefer Terra over Sol for its half nominal tariff**. Benchmark task costs compare efforts only within equal tariffs. Token volume and cache mix affect actual totals; the tariffs and benchmark USD are not a conversion to Codex credits or a forecast of a user's bill.
 
-The supplied nominal input/output prices imply approximately Luna:Terra:Sol = 0.1:1:2 for the same uncached usage. Cache mix and token volume can change the task total. This ratio is the primary cross-family cost preference after fit/capability, not a conversion to Codex credits.
+Approximate output-token totals are stored for context, not used to raise effort or override the tariff policy. For example, the source shows roughly 60k output tokens per task for Terra Max and 14k for Sol Medium. They have different intelligence scores (51 and 53); task fit and the required floor still determine eligibility.
 
-## Fit and selection
+## Selection
 
-1. Honor an explicit profile exactly; stop if unavailable. An explicit model restricts optimization to that family.
-2. Classify the task as bounded, execution, judgment, or a genuinely heavy specialized workflow. Known-file edits may be bounded; a short bug report needing broad repository investigation is execution.
-3. Take the workload/difficulty baseline's **current v5.0** score as the capability floor. Additional requirements may raise it, never lower it.
-4. Exclude unavailable, incompatible, under-floor, and gated profiles. Astra High/XHigh/Max and all Ultra profiles require explicit requests. Sol Max requires a demonstrated indivisible extreme need or an explicit request.
-5. Keep the highest eligible task-fit tier. Terra and Sol can be equally suitable. Astra has a distinct natural fit only for justified exceptionally difficult specialized workflows or heavy advisory blockers.
-6. Choose the lowest nominal same-usage tariff within that fit: Luna 0.1, Terra 1, Sol 2. When Terra and Sol both meet the task requirement, Terra wins. Task costs are secondary only within equal tariffs; use current data or an enabled labeled historical proxy, then sufficient effort. Never divide intelligence by cost.
-7. If none qualifies, report the unmet requirement rather than lowering the floor or activating a specialized Astra fit without a reason.
+1. Honor an exact exposed profile and effort. An explicit model restricts optimization to its family. Stop if unavailable.
+2. Classify the workload as bounded, execution, judgment, or justified heavy specialized work. A small known-file edit may be bounded; repository exploration is execution.
+3. Take the chosen workload/difficulty baseline's current score as the capability floor. Optional minimum-index requirements may raise it, never lower it.
+4. Exclude unavailable, incompatible, under-floor, and gated profiles. Astra High/XHigh/Max and all supported Ultra profiles are explicit-only. Sol Max needs a demonstrated indivisible extreme need or an explicit request.
+5. Keep the highest eligible fit tier. Luna suits bounded work; Terra and Sol may have equal fit for execution or judgment. Astra has a distinct natural fit only for exceptionally difficult specialized workflows or advisory blockers.
+6. Compare nominal tariffs, then source-reported task costs within equal tariffs, then sufficient effort. A reported upper bound remains a bound in all output. Never divide intelligence by cost.
+7. Report an unmet requirement if no profile qualifies. Do not silently lower the floor or activate a specialized Astra fit without a reason.
 
-The resolver [select_profile.py](../scripts/select_profile.py) makes no network or model calls.
+The resolver [select_profile.py](../scripts/select_profile.py) performs no network or model calls.
 
-## Routes with the user's tariff priority and v5.0 floors
+## Default route examples
 
-| Typical request | v5.0 baseline floor | Selected profile |
+| Work | Floor | Profile |
 |---|---:|---|
-| Mechanical extraction | 10 | `luna_low` |
-| Simple summary or transformation | 18 | `luna_medium` |
+| Mechanical bounded extraction | 10 | `luna_low` |
+| Simple transformation or summary | 18 | `luna_medium` |
 | Familiar bounded checks | 21 | `luna_high` |
-| Hard deterministic bounded work | 23 | `luna_xhigh` |
-| Demanding bounded work (Luna Max baseline) | 28 | `luna_max` |
-| Narrow execution requiring repository context | 29 | `terra_low` |
+| Hard bounded deterministic work | 23 | `luna_xhigh` |
+| Demanding bounded task | 28 | `luna_max` |
+| Narrow repository execution | 29 | `terra_low` |
 | Routine implementation | 38 | `terra_medium` |
-| Normal execution | 42 | `terra_high` |
+| Normal execution / moderate judgment | 42 | `terra_high` |
 | Subtle execution | 45 | `terra_xhigh` |
-| Complex execution (Terra Max baseline) | 51 | `terra_max` |
-| Consequential judgment with equal Terra/Sol fit | 46 | `terra_max` (51) |
-| Difficult judgment with equal Terra/Sol fit | 50 | `terra_max` (51) |
-| Exceptional ambiguity | 52 | `sol_xhigh` |
-| Demonstrated indivisible extreme need | 55 | `sol_max` |
-| Heavy specialized workflow | 43 | `astra_low` |
-| Heavy workflow needing depth beyond Low | 51 | `astra_medium` |
+| Complex execution | 51 | `terra_max` |
+| Consequential judgment | 53 | `sol_medium` |
+| Difficult judgment | 55 | `sol_high` |
+| Exceptional ambiguity / risk | 56 | `sol_xhigh` |
+| Demonstrated indivisible extreme need | 57 | `sol_max` |
+| Exceptionally difficult specialized workflow | 46 | `astra_low` |
+| Specialized workflow requiring depth beyond Low | 57 | `astra_medium` |
 
-Terra Max (51) and Sol Medium (46) are not equivalent scores. Terra Max can nevertheless meet a task whose minimum is 46 or 50; if both families have equal fit, Terra's lower tariff gives it priority. Sol XHigh (52) is needed when the task requires more than Terra Max can provide, or when the suitable Terra profile is unavailable. Dated task costs such as $0.39 for Sol XHigh versus $0.40 for Terra Max do not override the user's tariff rule. Explicit requests remain exact.
+At floor 51, Terra Max wins on tariff when it fits; at floor 53, Terra no longer qualifies and Sol Medium is eligible. If Terra Max is unavailable, the floor-51 execution fallback is now Sol Medium rather than Sol XHigh. Explicit profile requests remain exact.
 
-## Optional advisor after a real stall
+## Advisor after a real stall
 
-Read [advisor-mode.md](advisor-mode.md) only when focused attempts fail to resolve a concrete blocker or the user directly requests a second opinion. Ordinary uncertainty, a GUI mention, and initial planning do not trigger advice. Automatic advisor mode requires observed-stall context and one precise question, and returns a brief read-only, non-delegating contract. General advice uses Sol Low/Medium, rising only when needed; justified heavy specialized advice uses Astra Low/Medium. Execution and verification stay with the primary.
+Read [advisor-mode.md](advisor-mode.md) only when focused attempts fail to resolve a concrete blocker or the user directly requests a second opinion. Ordinary uncertainty, a GUI mention and initial planning do not trigger advice. Automatic advisor mode requires the observed stall and one precise question, and returns a brief read-only, non-delegating contract.
+
+General advice uses Sol Low/Medium, with more effort only when needed. Exceptionally difficult specialized advice may use Astra Low/Medium. Its family can differ from the executor's; the primary retains execution, judgment and verification.

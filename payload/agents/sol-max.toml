@@ -1,6 +1,6 @@
 name = "sol_max"
-description = "Sol max: solo per problemi estremi indivisibili con necessità dimostrata."
-model = "gpt-6.1-sol"
+description = "Sol 6.2 max: indice 57; solo necessità estrema indivisibile dimostrata o richiesta esplicita."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "max"
 
 developer_instructions = """

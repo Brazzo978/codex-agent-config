@@ -1,6 +1,6 @@
 name = "astra_medium"
-description = "Astra medium: workflow pesantissimi o advisor con profondità oltre Low; High e oltre solo su richiesta esplicita."
-model = "gpt-6-astra"
+description = "Astra 6.2 medium: indice 57; solo profondità oltre Low per workflow o advisor specializzati."
+model = "gpt-6.2-astra"
 model_reasoning_effort = "medium"
 
 developer_instructions = """

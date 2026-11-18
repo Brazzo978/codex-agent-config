@@ -1,6 +1,6 @@
 name = "astra_low"
-description = "Astra low: ingresso per workflow pesantissimi o advisor breve su design/GUI e scelte trasversali quando il fit lo richiede."
-model = "gpt-6-astra"
+description = "Astra 6.2 low: indice 46; minimo effort per workflow pesantissimi o advisor specializzato quando il fit lo giustifica."
+model = "gpt-6.2-astra"
 model_reasoning_effort = "low"
 
 developer_instructions = """

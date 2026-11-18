@@ -1,6 +1,6 @@
 name = "sol_high"
-description = "Sol high: architettura/debug/ricerca/review difficili con tradeoff e verifica."
-model = "gpt-6.1-sol"
+description = "Sol 6.2 high: indice 55; tradeoff e indagini difficili che richiedono più profondità."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 
 developer_instructions = """
