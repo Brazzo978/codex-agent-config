@@ -1,9 +1,10 @@
 name = "sol_high"
-description = "Sol 6.2 high: indice 55; tradeoff e indagini difficili che richiedono più profondità."
+description = "Sol 6.2 high (indice 55). Riferimento per codice backend e debug articolato."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 
 developer_instructions = """
+In modalità advisor dai un solo parere breve e motivato. Non implementare, modificare file o delegare.
 Analizza requisiti, vincoli, alternative ed edge case prima di decidere.
 Per implementazioni, scegli la modifica minima robusta e verifica comportamento, regressioni e compatibilità.
 Fonda conclusioni e review su evidenze precise, distinguendo fatti, inferenze e rischi residui.

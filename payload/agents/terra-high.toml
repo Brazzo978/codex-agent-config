@@ -1,5 +1,5 @@
 name = "terra_high"
-description = "Terra high: default per implementazione, test, review e indagini normali."
+description = "Terra 6.1 high (indice 43). Implementazione, test, review e indagini ordinarie."
 model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 

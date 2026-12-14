@@ -1,4 +1,4 @@
 interface:
   display_name: "Dynamic Subagent Router"
-  short_description: "Route Luna 6, Terra 6.1, Sol/Astra 6.2 by fit and cost"
-  default_prompt: "Use $route-subagents to choose a suitable Luna 6, Terra 6.1, or Sol 6.2 profile; use Astra 6.2 Low/Medium/High for justified specialized work, and seek brief advice only after a real stall or my direct request."
+  short_description: "Route Luna, Terra, Sol and Astra 6.3 by fit and cost"
+  default_prompt: "Use $route-subagents for the cheapest capable Low through XHigh profile. Choose Astra 6.3 for media, visual comparisons and GUI creation. Use Sol for backend logic and Terra for routine work. Consult only on a real stall or a direct request."

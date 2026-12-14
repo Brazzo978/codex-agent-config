@@ -2,7 +2,7 @@
 
 Private, portable configuration for the Codex desktop app and CLI. It installs:
 
-- 23 custom-agent profiles: GPT-6 Luna (Low-Max), GPT-6.1 Terra, GPT-6.2 Sol, and GPT-6.2 Astra (Low-Ultra);
+- 16 custom-agent profiles covering GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra at Low, Medium, High and XHigh.
 - the `route-subagents` personal skill with task-fit, cost-performance, quota, escalation, and fallback rules;
 - an optional OpenCode/Qwen worker that can run either through local OpenCode + Ollama or through persistent remote LlamaCode/OpenCode sessions over SSH;
 - a managed routing block in the user's global `AGENTS.md`.
@@ -103,22 +103,20 @@ Restart the Codex desktop app and start a new task after installation or update.
 
 If an explicitly requested model or effort is unavailable to the current account or runtime, the router stops instead of silently selecting another profile.
 
-The router uses the user's Artificial Analysis Intelligence Index v5.0.1 charts dated 18 November 2026. Scores, task costs, approximate output tokens, and total benchmark costs share this snapshot. Luna and Terra remain at versions 6 and 6.1; all Sol and Astra profiles now use the verified model IDs gpt-6.2-sol and gpt-6.2-astra.
+## Routing policy
 
-The user's policy remains task fit and capability first, then nominal same-usage tariffs Luna:Terra:Sol:Astra = 0.1:1:2:8. Terra wins over Sol when both satisfy the task with equal suitability. Luna is inexpensive, not free: its Low task cost is reported only as less than $0.01 and is retained as an upper bound. Benchmark task costs rank equal tariffs; the resolver does not present rounded benchmark values as Codex quota charges.
+This version uses the user's Artificial Analysis v5.0.2 snapshot of 14 December 2026. See the [catalog and selection rules](payload/skills/route-subagents/references/model-catalog.md). Only Low through XHigh are available. The router refuses Max, Ultra and Persistent even when explicitly requested. Both installers back up and remove obsolete managed profiles and replace Astra 6.2 with Astra 6.3.
 
-Terra Max scores 51. Sol 6.2 Medium/High/XHigh/Max score 53/55/56/57, so a floor of 53 now selects Sol Medium. Astra 6.2 starts at Low (46) for justified specialized workflows and uses Medium (57) when Low lacks depth, then High (60) only when Medium is insufficient. Astra XHigh/Max and supported Ultra profiles require explicit requests. The observed local model catalog does not support Luna Ultra; the installer backs up and removes that obsolete profile rather than leaving a broken option. Sol Max still requires a demonstrated indivisible extreme need.
+Choose Astra 6.3 directly for media ingestion, visual comparisons and GUI creation. Confirm the original input is accessible to the agent. Sol High is the backend reference. Use Terra for routine implementation and Luna for bounded work. Optional Sol or Astra advice requires a real stall or a direct request. The advisor provides a brief opinion without implementing changes or delegating.
 
-Advisor mode is optional and independent of the executor's model. Use it when focused attempts are failing to resolve a concrete bug, unexplained behavior, or difficult GUI/design blocker, or when the user directly requests a second opinion. It is not a routine response to every uncertainty or planning step. Sol is the usual advisor; Astra Low/Medium/High are available when the question justifies their specialized fit. The advisor provides a short opinion without implementing, editing files, or spawning more agents; the primary owns the decision.
-
-The installer replaces older Luna/Sol/Terra profiles under the same managed filenames with backups, removes the obsolete managed Spark and unsupported Luna Ultra files, and preserves unrelated agents and AGENTS.md content outside the managed block.
+After capability and fit, minimize benchmark task cost. The default subscription estimate divides only Astra by 2. Use `--billing api` or `--billing credits` for unadjusted costs. For short tasks, `--short-task` prefers the stronger family at identical index and fit within 5% of the cheapest. These are configurable estimates. The installer leaves your primary Codex model unchanged.
 
 Check routing decisions without making model calls:
 
 ```sh
 python payload/skills/route-subagents/scripts/select_profile.py --workload execution --difficulty normal
 python payload/skills/route-subagents/scripts/select_profile.py --workload execution --difficulty complex
-python payload/skills/route-subagents/scripts/select_profile.py --mode advisor --stalled-on "Both attempted navigation layouts still fail the usability constraint" --consult-reason "Which constraint should I reconsider?"
+python payload/skills/route-subagents/scripts/select_profile.py --mode advisor --advisor-fit gui --stalled-on "Both attempted navigation layouts still fail the usability constraint" --consult-reason "Which constraint should I reconsider?"
 python -m unittest discover -s payload/skills/route-subagents/tests -p test_route_catalog.py
 ```
 

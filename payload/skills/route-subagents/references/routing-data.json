@@ -1,17 +1,16 @@
 {
-  "version": "2026-11-18",
-  "benchmark": "Artificial Analysis Intelligence Index v5.0.1",
-  "source": "User-supplied Intelligence Index, task cost, output-token and model-price screenshots dated 2026-11-18",
+  "version": "2026-12-14",
+  "benchmark": "Artificial Analysis Intelligence Index v5.0.2",
+  "source": "User-supplied charts for index, benchmark cost per task and approximate output per task, 2026-12-14",
   "external_lookup": false,
   "account_pricing": {
-    "source": "User-supplied model input/output prices dated 2026-11-18; preserve the user's tariff-first policy after fit and capability",
+    "source": "Standard nominal input/output rates. https://learn.chatgpt.com/docs/pricing?codex-pricing-plans=individual",
     "same_usage_relative_tariff": {
       "luna": 0.1,
       "terra": 1,
       "sol": 2,
       "astra": 8
     },
-    "paid_task_cost_signal": "Same-usage tariffs decide between equally fitting qualifying families; source-rounded current benchmark task costs rank equal tariffs. Token volume and cache mix affect totals; these are not Codex credit conversions.",
     "nominal_prices_usd_per_million_tokens": {
       "luna": {
         "input": 0.1,
@@ -42,10 +41,7 @@
       "effort": "low",
       "intelligence_index": 10,
       "benchmark_cost_usd": null,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 3000,
-      "benchmark_total_cost_usd": 9,
       "metrics_source_rounded": true,
       "benchmark_cost_upper_bound_usd": 0.01,
       "benchmark_cost_upper_bound_exclusive": true
@@ -55,11 +51,8 @@
       "model": "gpt-6-luna",
       "effort": "medium",
       "intelligence_index": 18,
-      "benchmark_cost_usd": 0.04,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
+      "benchmark_cost_usd": 0.05,
       "benchmark_output_tokens_per_task_approx": 20000,
-      "benchmark_total_cost_usd": 40,
       "metrics_source_rounded": true
     },
     "luna_high": {
@@ -67,11 +60,8 @@
       "model": "gpt-6-luna",
       "effort": "high",
       "intelligence_index": 21,
-      "benchmark_cost_usd": 0.07,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
+      "benchmark_cost_usd": 0.08,
       "benchmark_output_tokens_per_task_approx": 33000,
-      "benchmark_total_cost_usd": 66,
       "metrics_source_rounded": true
     },
     "luna_xhigh": {
@@ -79,23 +69,8 @@
       "model": "gpt-6-luna",
       "effort": "xhigh",
       "intelligence_index": 23,
-      "benchmark_cost_usd": 0.1,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
+      "benchmark_cost_usd": 0.14,
       "benchmark_output_tokens_per_task_approx": 44000,
-      "benchmark_total_cost_usd": 111,
-      "metrics_source_rounded": true
-    },
-    "luna_max": {
-      "family": "luna",
-      "model": "gpt-6-luna",
-      "effort": "max",
-      "intelligence_index": 28,
-      "benchmark_cost_usd": 0.15,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
-      "benchmark_output_tokens_per_task_approx": 75000,
-      "benchmark_total_cost_usd": 136,
       "metrics_source_rounded": true
     },
     "terra_low": {
@@ -104,10 +79,7 @@
       "effort": "low",
       "intelligence_index": 29,
       "benchmark_cost_usd": 0.07,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 4000,
-      "benchmark_total_cost_usd": 63,
       "metrics_source_rounded": true
     },
     "terra_medium": {
@@ -116,22 +88,16 @@
       "effort": "medium",
       "intelligence_index": 38,
       "benchmark_cost_usd": 0.17,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 11000,
-      "benchmark_total_cost_usd": 190,
       "metrics_source_rounded": true
     },
     "terra_high": {
       "family": "terra",
       "model": "gpt-6.1-terra",
       "effort": "high",
-      "intelligence_index": 42,
+      "intelligence_index": 43,
       "benchmark_cost_usd": 0.26,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 17000,
-      "benchmark_total_cost_usd": 267,
       "metrics_source_rounded": true
     },
     "terra_xhigh": {
@@ -140,32 +106,8 @@
       "effort": "xhigh",
       "intelligence_index": 45,
       "benchmark_cost_usd": 0.4,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 26000,
-      "benchmark_total_cost_usd": 400,
       "metrics_source_rounded": true
-    },
-    "terra_max": {
-      "family": "terra",
-      "model": "gpt-6.1-terra",
-      "effort": "max",
-      "intelligence_index": 51,
-      "benchmark_cost_usd": 0.96,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
-      "benchmark_output_tokens_per_task_approx": 60000,
-      "benchmark_total_cost_usd": 972,
-      "metrics_source_rounded": true
-    },
-    "terra_ultra": {
-      "family": "terra",
-      "model": "gpt-6.1-terra",
-      "effort": "ultra",
-      "intelligence_index": null,
-      "benchmark_cost_usd": null,
-      "explicit_only": true,
-      "requires_indivisible_extreme": false
     },
     "sol_low": {
       "family": "sol",
@@ -173,22 +115,16 @@
       "effort": "low",
       "intelligence_index": 41,
       "benchmark_cost_usd": 0.18,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 6000,
-      "benchmark_total_cost_usd": 224,
       "metrics_source_rounded": true
     },
     "sol_medium": {
       "family": "sol",
       "model": "gpt-6.2-sol",
       "effort": "medium",
-      "intelligence_index": 53,
+      "intelligence_index": 52,
       "benchmark_cost_usd": 0.41,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 14000,
-      "benchmark_total_cost_usd": 405,
       "metrics_source_rounded": true
     },
     "sol_high": {
@@ -197,10 +133,7 @@
       "effort": "high",
       "intelligence_index": 55,
       "benchmark_cost_usd": 0.56,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 20000,
-      "benchmark_total_cost_usd": 553,
       "metrics_source_rounded": true
     },
     "sol_xhigh": {
@@ -209,101 +142,44 @@
       "effort": "xhigh",
       "intelligence_index": 56,
       "benchmark_cost_usd": 0.65,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
       "benchmark_output_tokens_per_task_approx": 24000,
-      "benchmark_total_cost_usd": 698,
       "metrics_source_rounded": true
-    },
-    "sol_max": {
-      "family": "sol",
-      "model": "gpt-6.2-sol",
-      "effort": "max",
-      "intelligence_index": 57,
-      "benchmark_cost_usd": 1.01,
-      "explicit_only": false,
-      "requires_indivisible_extreme": true,
-      "benchmark_output_tokens_per_task_approx": 40000,
-      "benchmark_total_cost_usd": 1108,
-      "metrics_source_rounded": true
-    },
-    "sol_ultra": {
-      "family": "sol",
-      "model": "gpt-6.2-sol",
-      "effort": "ultra",
-      "intelligence_index": null,
-      "benchmark_cost_usd": null,
-      "explicit_only": true,
-      "requires_indivisible_extreme": false
     },
     "astra_low": {
       "family": "astra",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "effort": "low",
-      "intelligence_index": 46,
-      "benchmark_cost_usd": 0.66,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
-      "benchmark_output_tokens_per_task_approx": 5000,
-      "benchmark_total_cost_usd": 794,
+      "intelligence_index": 43,
+      "benchmark_cost_usd": 0.39,
+      "benchmark_output_tokens_per_task_approx": 3000,
       "metrics_source_rounded": true
     },
     "astra_medium": {
       "family": "astra",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "effort": "medium",
       "intelligence_index": 57,
-      "benchmark_cost_usd": 1.62,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
-      "benchmark_output_tokens_per_task_approx": 13000,
-      "benchmark_total_cost_usd": 1457,
+      "benchmark_cost_usd": 1.01,
+      "benchmark_output_tokens_per_task_approx": 8000,
       "metrics_source_rounded": true
     },
     "astra_high": {
       "family": "astra",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "effort": "high",
-      "intelligence_index": 60,
-      "benchmark_cost_usd": 2.07,
-      "explicit_only": false,
-      "requires_indivisible_extreme": false,
-      "benchmark_output_tokens_per_task_approx": 18000,
-      "benchmark_total_cost_usd": 2007,
+      "intelligence_index": 61,
+      "benchmark_cost_usd": 1.95,
+      "benchmark_output_tokens_per_task_approx": 14000,
       "metrics_source_rounded": true
     },
     "astra_xhigh": {
       "family": "astra",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "effort": "xhigh",
       "intelligence_index": 62,
-      "benchmark_cost_usd": 2.52,
-      "explicit_only": true,
-      "requires_indivisible_extreme": false,
-      "benchmark_output_tokens_per_task_approx": 22000,
-      "benchmark_total_cost_usd": 2484,
+      "benchmark_cost_usd": 2.74,
+      "benchmark_output_tokens_per_task_approx": 20000,
       "metrics_source_rounded": true
-    },
-    "astra_max": {
-      "family": "astra",
-      "model": "gpt-6.2-astra",
-      "effort": "max",
-      "intelligence_index": 62,
-      "benchmark_cost_usd": 4.0,
-      "explicit_only": true,
-      "requires_indivisible_extreme": false,
-      "benchmark_output_tokens_per_task_approx": 41000,
-      "benchmark_total_cost_usd": 4530,
-      "metrics_source_rounded": true
-    },
-    "astra_ultra": {
-      "family": "astra",
-      "model": "gpt-6.2-astra",
-      "effort": "ultra",
-      "intelligence_index": null,
-      "benchmark_cost_usd": null,
-      "explicit_only": true,
-      "requires_indivisible_extreme": false
     }
   },
   "routes": {
@@ -312,30 +188,43 @@
       "simple": "luna_medium",
       "checked": "luna_high",
       "hard": "luna_xhigh",
-      "demanding": "luna_max",
-      "default": "luna_max"
+      "demanding": "terra_low",
+      "default": "luna_high"
     },
     "execution": {
       "narrow": "terra_low",
       "routine": "terra_medium",
       "normal": "terra_high",
       "subtle": "terra_xhigh",
-      "complex": "terra_max",
+      "complex": "sol_medium",
       "default": "terra_high"
+    },
+    "backend": {
+      "narrow": "terra_low",
+      "routine": "terra_medium",
+      "normal": "sol_high",
+      "complex": "sol_high",
+      "subtle": "sol_xhigh",
+      "exceptional": "sol_xhigh",
+      "extreme": "astra_high",
+      "default": "sol_high",
+      "intermediate": "sol_medium",
+      "focused": "sol_low"
     },
     "judgment": {
       "moderate": "terra_high",
       "normal": "sol_medium",
       "difficult": "sol_high",
       "exceptional": "sol_xhigh",
-      "extreme": "sol_max",
-      "default": "sol_medium"
+      "extreme": "astra_high",
+      "default": "sol_high"
     },
     "heavy": {
       "entry": "astra_low",
       "deep": "astra_medium",
       "default": "astra_low",
-      "high": "astra_high"
+      "high": "astra_high",
+      "exceptional": "astra_xhigh"
     },
     "advisor": {
       "narrow": "sol_low",
@@ -348,69 +237,104 @@
       "entry": "astra_low",
       "deep": "astra_medium",
       "default": "astra_low",
-      "high": "astra_high"
+      "high": "astra_high",
+      "exceptional": "astra_xhigh"
+    },
+    "multimedia": {
+      "entry": "astra_low",
+      "simple": "astra_low",
+      "normal": "astra_medium",
+      "deep": "astra_medium",
+      "high": "astra_high",
+      "complex": "astra_high",
+      "exceptional": "astra_xhigh",
+      "default": "astra_medium"
+    },
+    "visual": {
+      "entry": "astra_low",
+      "simple": "astra_low",
+      "normal": "astra_medium",
+      "deep": "astra_medium",
+      "high": "astra_high",
+      "complex": "astra_high",
+      "exceptional": "astra_xhigh",
+      "default": "astra_low"
+    },
+    "gui": {
+      "entry": "astra_low",
+      "simple": "astra_low",
+      "normal": "astra_medium",
+      "deep": "astra_medium",
+      "high": "astra_high",
+      "complex": "astra_high",
+      "exceptional": "astra_xhigh",
+      "default": "astra_medium"
     }
   },
   "fit": {
     "bounded": {
-      "luna": 2,
+      "luna": 3,
       "terra": 2,
-      "sol": 2,
-      "astra": 0
+      "sol": 1,
+      "astra": 1
     },
     "execution": {
-      "luna": 0,
       "terra": 2,
-      "sol": 2,
-      "astra": 0
+      "sol": 1,
+      "astra": 1
+    },
+    "backend": {
+      "sol": 3,
+      "terra": 2,
+      "astra": 1
     },
     "judgment": {
-      "luna": 0,
       "terra": 2,
       "sol": 2,
-      "astra": 0
-    },
-    "heavy": {
-      "luna": 0,
-      "terra": 0,
-      "sol": 1,
       "astra": 2
     },
+    "heavy": {
+      "astra": 2,
+      "sol": 1
+    },
     "advisor": {
-      "luna": 0,
-      "terra": 0,
       "sol": 2,
-      "astra": 0
+      "astra": 2
     },
     "advisor_heavy": {
-      "luna": 0,
-      "terra": 0,
-      "sol": 1,
+      "astra": 2,
+      "sol": 1
+    },
+    "multimedia": {
+      "astra": 2
+    },
+    "visual": {
+      "astra": 2
+    },
+    "gui": {
       "astra": 2
     }
   },
   "selection_order": [
-    "exact explicit request",
-    "availability, compatibility, gates, current-benchmark capability floor",
-    "highest fit tier",
-    "lowest nominal same-usage tariff; Terra before Sol when both qualify",
-    "task cost only within equal tariff (historical proxy only when enabled)",
-    "lowest sufficient effort; intelligence breaks remaining ties"
+    "Reject excluded efforts and incompatible media requests",
+    "Honor exact allowed requests",
+    "Require availability and capability floor",
+    "Highest task fit",
+    "Lowest adjusted benchmark task cost",
+    "Short tasks only: prefer stronger family at identical index and near-equal cost"
   ],
   "effort_order": [
     "low",
     "medium",
     "high",
-    "xhigh",
-    "max",
-    "ultra"
+    "xhigh"
   ],
-  "expected_agent_count": 23,
+  "expected_agent_count": 16,
   "advisor": {
     "optional": true,
     "require_concrete_consultation_reason": true,
     "ordinary_executor_automatically_consults": false,
-    "astra_implicit_ceiling": "high",
+    "astra_implicit_ceiling": "xhigh",
     "contract": {
       "role": "Independent advisor for one scoped decision; the primary owns execution and verification.",
       "default_max_words": 250,
@@ -437,13 +361,13 @@
     "trigger": "Observed failure or non-convergence after focused work; not every uncertainty, GUI task, planning step, or thought."
   },
   "intelligence_snapshot": {
-    "date": "2026-11-18",
-    "benchmark": "Artificial Analysis Intelligence Index v5.0.1",
+    "date": "2026-12-14",
+    "benchmark": "Artificial Analysis Intelligence Index v5.0.2",
     "evaluations": 9
   },
   "task_cost_snapshot": {
-    "date": "2026-11-18",
-    "benchmark": "Artificial Analysis Intelligence Index v5.0.1",
+    "date": "2026-12-14",
+    "benchmark": "Artificial Analysis Intelligence Index v5.0.2",
     "status": "current",
     "source": "User-supplied Cost per Intelligence Index Task chart",
     "caveat": "Source-rounded benchmark values; Luna Low is reported only as less than USD 0.01. These are not Codex quota charges."
@@ -451,11 +375,18 @@
   "cost_policy": {
     "allow_historical_task_cost_proxy": false,
     "luna_is_free": false,
-    "cross_family_priority": "nominal_same_usage_tariff_after_fit_and_capability",
-    "historical_task_cost_role": "secondary_within_equal_tariff_only"
+    "subscription_astra_divisor": 2,
+    "short_tie_percent": 5,
+    "short_tie_preference": [
+      "astra",
+      "sol",
+      "terra",
+      "luna"
+    ],
+    "note": "Conservative assumption for included Standard usage only. Paid credits and API use unadjusted benchmark costs. No output-token discount."
   },
   "availability_snapshot": {
-    "observed_local_date": "2026-11-18",
+    "observed_local_date": "2026-12-14",
     "source": "Local Codex models_cache.json; account/runtime-specific",
     "supported_efforts": {
       "gpt-6-luna": [
@@ -481,34 +412,25 @@
         "max",
         "ultra"
       ],
-      "gpt-6.2-astra": [
+      "gpt-6.3-astra": [
         "low",
         "medium",
         "high",
         "xhigh",
         "max",
-        "ultra"
+        "ultra",
+        "persistent"
       ]
     }
   },
-  "max_profile_performance_reference": {
-    "date": "2026-11-18",
-    "scope": "User-provided model Max pages; not a latency forecast for user tasks",
-    "luna": {
-      "minutes_per_index_task": 12.2,
-      "output_tokens_per_second": 103
-    },
-    "terra": {
-      "minutes_per_index_task": 14.3,
-      "output_tokens_per_second": 70
-    },
-    "sol": {
-      "minutes_per_index_task": 7.9,
-      "output_tokens_per_second": 85
-    },
-    "astra": {
-      "minutes_per_index_task": 11.5,
-      "output_tokens_per_second": 60
-    }
+  "astra_required": [
+    "multimedia",
+    "visual",
+    "gui"
+  ],
+  "backend_routine_fit": {
+    "terra": 3,
+    "sol": 2,
+    "astra": 1
   }
 }

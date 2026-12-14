@@ -1,9 +1,10 @@
 name = "sol_low"
-description = "Sol 6.2 low: indice 41; Terra High 42 è preferito se soddisfa lo stesso compito."
+description = "Sol 6.2 low (indice 41). Valutazioni mirate e consulenza circoscritta."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "low"
 
 developer_instructions = """
+In modalità advisor dai un solo parere breve e motivato. Non implementare, modificare file o delegare.
 Completa il compito assegnato con ragionamento essenziale e focalizzato.
 Non ampliare lo scope, preserva le interfacce esistenti e restituisci risultati verificabili e concisi.
 Se emergono ambiguità sostanziali o rischi elevati, restituisci le evidenze e richiedi un profilo con effort superiore.

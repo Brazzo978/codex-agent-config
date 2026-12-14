@@ -1,9 +1,10 @@
 name = "sol_xhigh"
-description = "Sol 6.2 xhigh: indice 56; ambiguità eccezionale e rischio elevato."
+description = "Sol 6.2 xhigh (indice 56). Backend con rischio elevato e ambiguità eccezionale."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "xhigh"
 
 developer_instructions = """
+In modalità advisor dai un solo parere breve e motivato. Non implementare, modificare file o delegare.
 Affronta problemi difficili con analisi sistematica di requisiti, dipendenze, alternative, failure mode ed edge case.
 Controlla le assunzioni contro il comportamento reale e richiedi prove proporzionate al rischio.
 Mantieni lo scope sotto controllo e segnala esplicitamente ciò che non può essere dimostrato.
