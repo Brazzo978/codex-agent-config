@@ -30,9 +30,3 @@ Use `task_name=<scope>_<model_code>_<effort_code>` with `l/t/s/a` and `l/m/h/xh`
 ## Advisor after a real stall
 
 Read [advisor-mode.md](references/advisor-mode.md) when focused attempts fail or the user requests advice directly. Never consult routinely. Pass `--mode advisor --stalled-on "attempts and failure" --consult-reason "one question"`. Only a direct request permits `--advisor-requested` without a stall. Use `--advisor-fit gui`, `visual` or `multimedia` to preserve an Astra requirement. Ask for one short opinion without edits, implementation or delegation.
-
-## Local OpenCode worker
-
-This lane is explicit opt-in only. Enter it only when the current user request names local Qwen, local OpenCode or the local worker. Generic delegation, low cost and native quota pressure do not authorize it.
-
-When explicitly requested, read [references/local-worker.md](references/local-worker.md). Pass the authorized workspace, explicit files and bounded outcome to `local_opencode_worker.start_task`; use Low for deterministic execution, Medium for bounded judgment, XHigh only for exceptional difficulty/risk. Preserve task/session IDs, inspect progress with bounded waits, and verify the result. Omit timeout unless a hard limit is required. Use the bundled script only when MCP is unavailable.

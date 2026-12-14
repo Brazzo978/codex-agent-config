@@ -1,17 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$Check,
-    [string]$TargetDir,
-    [Alias('LlamaCodeHost')]
-    [string]$OpenCodeHost,
-    [Alias('LlamaCodeProfile')]
-    [string]$OpenCodeModel,
-    [ValidateSet('auto', 'ollama', 'llamacode')]
-    [string]$OpenCodeBackend = 'auto',
-    [string]$LlamaCodeUser = 'root',
-    [string]$LlamaCodeSshKey,
-    [Alias('LlamaCodeRemoteProject')]
-    [string]$LlamaCodeRemoteWorkspace
+    [string]$TargetDir
 )
 
 Set-StrictMode -Version Latest
@@ -183,6 +173,47 @@ $obsoleteAgentNames = @(
     'terra-ultra.toml'
 )
 
+# Retire only the bridge registered by the old installer.
+$configToml = Join-Path $codexHome 'config.toml'
+if (Test-Path -LiteralPath $configToml -PathType Leaf) {
+    $section = [regex]::Match([IO.File]::ReadAllText($configToml),
+        '(?ms)^\s*\[mcp_servers\.local_opencode_worker\]\s*$(.*?)(?=^\s*\[|\z)')
+    if ($section.Success -and $section.Value -match '(?m)^\s*args\s*=[^\n]*route-subagents[\\/]+scripts[\\/]+opencode_mcp\.py') {
+        if ($Check) {
+            Write-Output 'STALE    local_opencode_worker MCP registration'
+            $script:Failures++
+        } else {
+            Assert-SafeDestinationFile $configToml
+            $codex = Get-Command codex -ErrorAction Stop
+            Backup-ExistingFile $configToml 'config.toml'
+            $previousCodexHome = $env:CODEX_HOME
+            try {
+                $env:CODEX_HOME = $codexHome
+                & $codex.Source mcp remove local_opencode_worker
+                if ($LASTEXITCODE -ne 0 -or [IO.File]::ReadAllText($configToml).Contains('[mcp_servers.local_opencode_worker]')) {
+                    throw 'Could not remove obsolete MCP registration.'
+                }
+                $script:Changed++
+            } finally {
+                $env:CODEX_HOME = $previousCodexHome
+            }
+        }
+    }
+}
+
+$obsoleteSkillFiles = @(
+    'references\routing-examples.md',
+    'references\local-worker.md',
+    'scripts\llamacode',
+    'scripts\llamacode_remote.py',
+    'scripts\opencode_mcp.py',
+    'scripts\opencode_worker.py',
+    'tests\test_worker_profiles.py'
+)
+foreach ($file in $obsoleteSkillFiles) {
+    $relative = "skills\route-subagents\$file"
+    Remove-ManagedLegacyFile (Join-Path $codexHome $relative) $relative
+}
 foreach ($name in $obsoleteAgentNames) {
     $relative = "agents\$name"
     Remove-ManagedLegacyFile (Join-Path $codexHome $relative) $relative
@@ -198,67 +229,6 @@ foreach ($file in $skillFiles) {
     $relative = "skills\route-subagents\$relativeInsideSkill"
     Install-PayloadFile $file.FullName (Join-Path $codexHome $relative) $relative
 }
-
-if (-not [string]::IsNullOrWhiteSpace($OpenCodeHost)) {
-    $workerConfigRelative = 'opencode-worker.json'
-    $workerConfig = Join-Path $codexHome $workerConfigRelative
-    Assert-SafeDestinationFile $workerConfig
-    $workerOutputLimit = if ($OpenCodeBackend -eq 'llamacode') { 16384 } else { 32768 }
-    $workerSettings = [ordered]@{
-        host = $OpenCodeHost.Trim()
-        backend = $OpenCodeBackend
-        timeout = 0
-        max_context_bytes = 49152
-        effort = 'medium'
-        context_limit = 110592
-        output_limits = [ordered]@{
-            low = $workerOutputLimit
-            medium = $workerOutputLimit
-            xhigh = $workerOutputLimit
-        }
-    }
-    if (-not [string]::IsNullOrWhiteSpace($OpenCodeModel)) {
-        $workerSettings['model'] = $OpenCodeModel.Trim()
-    }
-    if ($OpenCodeBackend -eq 'llamacode') {
-        $workerSettings['ssh_user'] = $LlamaCodeUser.Trim()
-        if (-not [string]::IsNullOrWhiteSpace($LlamaCodeSshKey)) {
-            $workerSettings['ssh_key'] = [IO.Path]::GetFullPath($LlamaCodeSshKey)
-        }
-        $workerSettings['launcher_command'] = 'llamacode'
-        if (-not [string]::IsNullOrWhiteSpace($LlamaCodeRemoteWorkspace)) {
-            $workerSettings['remote_workspace'] = $LlamaCodeRemoteWorkspace
-        }
-    }
-    $desiredWorkerConfig = Normalize-Text ($workerSettings | ConvertTo-Json)
-    $existingWorkerConfig = if (Test-Path -LiteralPath $workerConfig -PathType Leaf) {
-        Normalize-Text ([IO.File]::ReadAllText($workerConfig))
-    } else {
-        ''
-    }
-    if ($existingWorkerConfig -eq $desiredWorkerConfig) {
-        Write-Output "CURRENT  $workerConfigRelative"
-    } elseif ($Check) {
-        Write-Output "DIFF     $workerConfigRelative"
-        $script:Failures++
-    } else {
-        Backup-ExistingFile $workerConfig $workerConfigRelative
-        New-Item -ItemType Directory -Force -Path $codexHome | Out-Null
-        $stagedWorkerConfig = Join-Path $codexHome ('.opencode-worker-' + [guid]::NewGuid().ToString('N') + '.tmp')
-        try {
-            [IO.File]::WriteAllText($stagedWorkerConfig, $desiredWorkerConfig + "`n", $utf8NoBom)
-            Move-Item -LiteralPath $stagedWorkerConfig -Destination $workerConfig -Force
-        } finally {
-            if (Test-Path -LiteralPath $stagedWorkerConfig) { Remove-Item -LiteralPath $stagedWorkerConfig -Force }
-        }
-        Write-Output "INSTALLED $workerConfigRelative"
-        $script:Changed++
-    }
-}
-
-$legacyRoutingExamplesRelative = 'skills\route-subagents\references\routing-examples.md'
-$legacyRoutingExamples = Join-Path $codexHome $legacyRoutingExamplesRelative
-Remove-ManagedLegacyFile $legacyRoutingExamples $legacyRoutingExamplesRelative
 
 $routingText = Normalize-Text ([IO.File]::ReadAllText($sourceRouting))
 $managedBlock = "$beginMarker`n$routingText`n$endMarker"
@@ -324,15 +294,6 @@ if (-not $Check) {
             throw "Final verification failed: obsolete agent profile remains: $name"
         }
     }
-    if (Test-Path -LiteralPath $legacyRoutingExamples) {
-        throw "Final verification failed: obsolete routing-examples.md remains installed."
-    }
-    if (-not [string]::IsNullOrWhiteSpace($OpenCodeHost)) {
-        $installedWorkerConfig = Normalize-Text ([IO.File]::ReadAllText((Join-Path $codexHome 'opencode-worker.json')))
-        if ($installedWorkerConfig -ne $desiredWorkerConfig) {
-            throw "Final verification failed for opencode-worker.json"
-        }
-    }
     $installedAgentsText = Normalize-Text ([IO.File]::ReadAllText($globalAgents))
     $installedMatches = [regex]::Matches($installedAgentsText, $pattern)
     if ($installedMatches.Count -ne 1 -or (Normalize-Text $installedMatches[0].Value) -ne $managedBlock) {
@@ -351,37 +312,4 @@ if ($Check) {
     Write-Output "INSTALL PASSED: $($script:Changed) managed item(s) updated in $codexHome"
     if ($null -ne $script:BackupRoot) { Write-Output "BACKUP: $script:BackupRoot" }
     Write-Output 'Restart Codex and start a new task to load the custom-agent types.'
-}
-
-if (-not [string]::IsNullOrWhiteSpace($OpenCodeHost)) {
-    $python = Get-Command python -ErrorAction SilentlyContinue
-    if ($null -eq $python) {
-        throw 'Python is required for the OpenCode worker but was not found in PATH.'
-    }
-    & $python.Source (Join-Path $codexHome 'skills\route-subagents\scripts\opencode_worker.py') --config (Join-Path $codexHome 'opencode-worker.json') --healthcheck
-    if ($LASTEXITCODE -ne 0) {
-        throw 'OpenCode worker health check failed.'
-    }
-
-    if (-not $Check) {
-        $codex = Get-Command codex -ErrorAction SilentlyContinue
-        if ($null -eq $codex) {
-            throw 'Codex CLI is required to register the local OpenCode MCP server.'
-        }
-        $configToml = Join-Path $codexHome 'config.toml'
-        Backup-ExistingFile $configToml 'config.toml'
-        $previousCodexHome = $env:CODEX_HOME
-        try {
-            $env:CODEX_HOME = $codexHome
-            & $codex.Source mcp remove local_opencode_worker 2>$null
-            & $codex.Source mcp add local_opencode_worker -- $python.Source (Join-Path $codexHome 'skills\route-subagents\scripts\opencode_mcp.py')
-            if ($LASTEXITCODE -ne 0) { throw 'Could not register the local OpenCode MCP server.' }
-            & $codex.Source mcp get local_opencode_worker --json | Out-Null
-            if ($LASTEXITCODE -ne 0) { throw 'OpenCode MCP registration verification failed.' }
-            Write-Output 'REGISTERED local_opencode_worker MCP server'
-            if ($null -ne $script:BackupRoot) { Write-Output "BACKUP: $script:BackupRoot" }
-        } finally {
-            $env:CODEX_HOME = $previousCodexHome
-        }
-    }
 }

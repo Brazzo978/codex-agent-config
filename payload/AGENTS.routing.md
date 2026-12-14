@@ -10,6 +10,4 @@ Use the supplied Artificial Analysis v5.0.2 snapshot of 2026-12-14. After compat
 
 Advice is optional. Only after a real stall despite focused attempts, or a direct request, ask one Sol or Astra advisor one brief question with evidence, attempts and constraints. GUI and media advice requires Astra. The advisor does not edit, implement or delegate. The primary decides and verifies. Follow up only with material new facts or an unresolved contradiction.
 
-The local OpenCode/Qwen worker is explicit opt-in only when the current request names local Qwen, local OpenCode or the local worker. Generic delegation and quota pressure do not authorize it.
-
 For each spawn use `task_name=<scope>_<model>_<effort>` with model codes `l/t/s/a`, effort codes `l/m/h/xh`, lowercase and underscores only.
